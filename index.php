@@ -66,6 +66,9 @@ switch ($action) {
         $productController->image();
         break;
 
+    case 'checkout':
+        
+
     case 'login':
     default:
         $controller->login();
