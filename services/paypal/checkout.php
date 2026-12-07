@@ -1,7 +1,3 @@
-<?php
-$total = 100;
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,7 +5,7 @@ $total = 100;
     <title>Paiement PayPal Sandbox</title>
 </head>
 <body>
-    <h2>Récapitulatif : <?=  $total ?> €</h2>
+    <h2>Récapitulatif : <?=  $_SESSION['checkout_amount'] ?> €</h2>
     <div id="paypal-button-container"></div>
 
     <!-- Chargement du SDK PayPal -->
