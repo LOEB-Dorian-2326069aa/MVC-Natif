@@ -5,3 +5,7 @@
 
 # Images uploadées générées localement
 /assets/images/product-*
+
+
+/node_modules/
+/build/

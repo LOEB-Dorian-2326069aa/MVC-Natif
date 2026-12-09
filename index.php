@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Point d'Entrée Unique (Front Controller)
  *
@@ -11,11 +12,13 @@ require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/controllers/UserController.php';
 require_once __DIR__ . '/controllers/ProductController.php';
 require_once __DIR__ . '/controllers/CommandeController.php';
+require_once __DIR__ . '/controllers/CheckoutController.php';
 
 $controller = new AuthController();
 $userController = new UserController();
 $productController = new ProductController();
 $commandeController = new CommandeController();
+$checkoutController = new CheckoutController();
 
 $action = $_GET['action'] ?? 'login';
 
@@ -78,6 +81,18 @@ switch ($action) {
 
     case 'product-image':
         $productController->image();
+        break;
+
+    case 'checkout':
+        $checkoutController->index();
+        break;
+
+    case 'checkout-create-order':
+        $checkoutController->createOrderAction();
+        break;
+
+    case 'checkout-capture-order':
+        $checkoutController->captureOrderAction();
         break;
 
     case 'login':
