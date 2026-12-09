@@ -112,7 +112,7 @@ $money = static fn ($value): string =>
                             <span>Total TTC</span>
                             <strong id="total-ttc"><?= $money($totalTTC) ?></strong>
                         </p>
-                        <a class="btn btn-primary cart-pay-button">
+                        <a href="index.php?action=checkout" class="btn btn-primary cart-pay-button">
                             Payer ma commande
                         </a>
                         <p class="cart-secure-note">Le total inclut la TVA et les frais de livraison.</p>

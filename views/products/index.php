@@ -86,7 +86,6 @@ $escape = static fn(mixed $value): string => htmlspecialchars((string)$value, EN
                                     <td><?= $escape($product['stock_p']) ?></td>
                                     <td class="table-actions">
                                         <a href="index.php?action=product-edit&amp;id=<?= $escape($product['id_p']) ?>" class="btn btn-secondary btn-small">Modifier</a>
-                                        <a href="index.php?action=checkout&amp;product_id=<?= $escape($product['id_p']) ?>" class="btn btn-primary btn-small">Acheter</a>
                                         <form method="POST" action="index.php?action=product-delete" onsubmit="return confirm('Supprimer ce produit ?');">
                                             <input type="hidden" name="id" value="<?= $escape($product['id_p']) ?>">
                                             <button type="submit" class="btn btn-danger btn-small">Supprimer</button>

@@ -43,7 +43,7 @@ class CheckoutController
             ]];
         } else {
             // Montant par défaut si aucun produit n'est passé en paramètre
-            $totalAmount = 25.00;
+            $totalAmount = 1.00;
             $items = [[
                 'designation' => 'Commande standard',
                 'quantity' => 1,
