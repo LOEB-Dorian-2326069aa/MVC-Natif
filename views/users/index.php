@@ -16,6 +16,8 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string)$value, E
             <a href="index.php?action=dashboard" class="brand-title">MVC Natif</a>
             <nav role="navigation" aria-label="Navigation utilisateur">
                 <ul class="nav-menu">
+                    <li><a href="index.php?action=catalogue" class="nav-link">Catalogue</a></li>
+                    <li><a href="index.php?action=orders" class="nav-link">Mes commandes</a></li>
                     <li><a href="index.php?action=dashboard" class="nav-link">Tableau de bord</a></li>
                     <li><a href="index.php?action=logout" class="nav-link">Déconnexion</a></li>
                 </ul>

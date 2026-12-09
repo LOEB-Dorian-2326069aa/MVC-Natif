@@ -33,6 +33,29 @@ class ProductController {
         require __DIR__ . '/../views/products/index.php';
     }
 
+    public function catalogue(): void {
+        $this->requireAuthentication();
+        $perPage = 15;
+        $pageInput = filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT);
+        // Liste les produits disponibles pour l'achat, avec pagination et filtrage par type, avec un btn "Ajouter au panier" pour chaque produit.
+        $currentPage = is_int($pageInput) && $pageInput >= 1 ? $pageInput : 1;
+        $typeInput = trim((string)($_GET['type'] ?? ''));
+        $selectedType = $typeInput === '' ? null : $typeInput;
+        $totalProducts = $this->productModel->countAll($selectedType);
+        $totalPages = (int)ceil($totalProducts / $perPage);
+        $totalPages = max(1, $totalPages);
+        $currentPage = min($currentPage, $totalPages);
+        $offset = ($currentPage - 1) * $perPage;
+        $products = $this->productModel->findAll($perPage, $offset, $selectedType);
+        $productTypes = $this->productModel->findTypes();
+        $success = $this->getFlashMessage('success');
+        $error = $this->getFlashMessage('error');
+        $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+        $cartCount = array_sum($_SESSION['cart'] ?? []);
+        require __DIR__ . '/../views/commande/catalogue.php';
+    }
+
+
     public function create(): void {
         $this->form(null);
     }

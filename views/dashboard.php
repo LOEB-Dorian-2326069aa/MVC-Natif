@@ -19,6 +19,8 @@
             <nav role="navigation" aria-label="Navigation utilisateur">
                 <ul class="nav-menu">
                     <li><span class="nav-link active">Bienvenue, <?= htmlspecialchars($user['user_login'] ?? '', ENT_QUOTES, 'UTF-8') ?></span></li>
+                    <li><a href="index.php?action=catalogue" class="nav-link">Catalogue</a></li>
+                    <li><a href="index.php?action=shopping-cart" class="nav-link">Panier</a></li>
                     <li><a href="index.php?action=logout" class="nav-link">Déconnexion</a></li>
                 </ul>
             </nav>

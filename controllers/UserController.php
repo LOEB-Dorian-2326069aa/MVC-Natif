@@ -140,7 +140,7 @@ class UserController {
 
     private function redirectWithMessage(string $message, string $type): never {
         $_SESSION['flash'][$type] = $message;
-        header('Location: index.php?action=users');
+        header('Location: index.php?action=products');
         exit;
     }
 

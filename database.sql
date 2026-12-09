@@ -33,3 +33,33 @@ CREATE TABLE IF NOT EXISTS `produit` (
   `image_blob` LONGBLOB NULL,
   `image_mime` VARCHAR(50) NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+-- Commandes et lignes de commande, panier = en cours, commande terminée = validée, commande annulée = annulée
+CREATE TABLE IF NOT EXISTS `commande` (
+  `id_c` INT AUTO_INCREMENT PRIMARY KEY,
+  `numero_c` VARCHAR(32) NOT NULL,
+  `user_id` INT NOT NULL,
+  `statut_c` ENUM('en cours', 'terminée', 'annulée') NOT NULL DEFAULT 'en cours',
+  `adresse_livraison` VARCHAR(255) NOT NULL,
+  `telephone` VARCHAR(20) NOT NULL,
+  `date_c` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `total_ht` DECIMAL(10,2) NOT NULL,
+  `tva` DECIMAL(10,2) NOT NULL,
+  `total_ttc` DECIMAL(10,2) NOT NULL,
+  `frais_livraison` DECIMAL(10,2) NOT NULL,
+  `mode_paiement` ENUM('carte bancaire', 'paypal', 'virement') NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES user(user_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+-- achat dans un panier
+CREATE TABLE IF NOT EXISTS `ligne_commande` (
+  `id_lc` INT AUTO_INCREMENT PRIMARY KEY,
+  `commande_id` INT NOT NULL,
+  `produit_id` INT NOT NULL,
+  `quantite` INT NOT NULL,
+  `prix_unitaire_ht` DECIMAL(10,2) NOT NULL,
+  `taux_tva` DECIMAL(5,2) NOT NULL,
+  `sous_total_ttc` DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (`commande_id`) REFERENCES `commande`(`id_c`) ON DELETE CASCADE,
+  FOREIGN KEY (`produit_id`) REFERENCES `produit`(`id_p`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
